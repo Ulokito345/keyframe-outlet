@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Keyframe Outlet · Ofertas absurdas para animadores</title>
+  <meta name="description" content="Keyframe Outlet: software, libros, juegos y patines para animadores a precios que no deberían existir. Tienda de broma.">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff3d6e'/%3E%3Cpath d='M20 14v36M20 32l22-18M20 32l22 18' stroke='%230b0c10' stroke-width='8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/prank.css">
+</head>
+<body>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.1L20 8H6.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-cart-plus" viewBox="0 0 24 24"><path d="M3 4h2.4l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.1L19.4 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 2.5v6M14 5.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="19.5" r="1.5" fill="currentColor"/><circle cx="17" cy="19.5" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 2.9 7.6 7 9.5 4.1-1.9 7-5.2 7-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.2 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 7c-1.2-3-5-3.6-5-1.2C7 7 12 7 12 7zm0 0c1.2-3 5-3.6 5-1.2C17 7 12 7 12 7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <!-- Flash sale banner -->
+  <div class="flash" id="flash-banner" role="region" aria-label="Oferta flash">
+    <div class="flash__inner">
+      <svg class="flash__icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+      <p class="flash__text"><strong>FLASH SALE</strong><span class="flash__long"> · liquidación total, el jefe no sabe nada</span> · acaba en</p>
+      <span class="flash__clock" role="timer" aria-label="Tiempo restante de la oferta" data-countdown>14:59</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner container">
+      <a class="logo" href="#top" aria-label="Keyframe Outlet, inicio">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__word">KEYFRAME <em>OUTLET</em></span>
+      </a>
+
+      <form class="search" id="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="search-input">Buscar productos</label>
+        <svg class="search__icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="search__input" id="search-input" type="search" name="q" placeholder="Busca ZBrush, Sims, patines…" enterkeyhint="search">
+      </form>
+
+      <button class="cart-btn" id="cart-button" type="button" aria-haspopup="dialog" aria-controls="cart-drawer" aria-label="Abrir carrito, 0 artículos">
+        <svg aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="cart-btn__label">Carrito</span>
+        <span class="cart-btn__count" id="cart-count" aria-hidden="true">0</span>
+      </button>
+
+      <nav class="cat-nav" id="category-nav" aria-label="Categorías"></nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__grid container">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>El outlet que tu profe de animación no quiere que conozcas</p>
+          <h1 class="hero__title" id="hero-title">Todo lo que quiere un animador.<br><span class="hero__title-accent">A precio de chiste.</span></h1>
+          <p class="hero__lead">Software 3D, libros de teoría del color, DLCs, juegazos y hasta patines. Descuentos tan bestias que nuestro contable ha dejado de cogernos el teléfono.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary btn--lg" type="button" id="hero-cta" data-hero-cta>
+              <svg aria-hidden="true"><use href="#i-download"/></svg>
+              <span id="hero-cta-label">Descargar ZBrush por 0 €</span>
+            </button>
+            <a class="btn btn--ghost btn--lg" href="#catalogo">Ver todas las ofertas <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="hero__stats" aria-label="Datos totalmente fiables">
+            <li><strong>-99%</strong><span>de media, a ojo</span></li>
+            <li><strong>4,9/5</strong><span>según nosotros</span></li>
+            <li><strong>0</strong><span>clientes arrepentidos*</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__deal" id="hero-deal" aria-live="off">
+          <!-- rendered by js/app.js -->
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>OFERTA LOCA</span><span>·</span><span>SOFTWARE A 0 €</span><span>·</span><span>DLCS A CÉNTIMOS</span><span>·</span><span>PATINES REGALADOS</span><span>·</span><span>PORTFOLIO POR 0,50 €</span><span>·</span><span>100% LEGIT</span><span>·</span>
+          <span>OFERTA LOCA</span><span>·</span><span>SOFTWARE A 0 €</span><span>·</span><span>DLCS A CÉNTIMOS</span><span>·</span><span>PATINES REGALADOS</span><span>·</span><span>PORTFOLIO POR 0,50 €</span><span>·</span><span>100% LEGIT</span><span>·</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="perks container reveal" aria-label="Ventajas">
+      <ul class="perks__list">
+        <li class="perk"><svg aria-hidden="true"><use href="#i-bolt"/></svg><div><strong>Entrega instantánea</strong><span>O casi. Depende del wifi de la oficina.</span></div></li>
+        <li class="perk"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><strong>Pago en 1 clic</strong><span>Ni tarjeta hace falta. En serio.</span></div></li>
+        <li class="perk"><svg aria-hidden="true"><use href="#i-gift"/></svg><div><strong>Regalo en cada pedido</strong><span>Una sorpresa musical que no olvidarás.</span></div></li>
+        <li class="perk"><svg aria-hidden="true"><use href="#i-check"/></svg><div><strong>Garantía de por vida</strong><span>De la vida de la oferta: 15 minutos.</span></div></li>
+      </ul>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog container" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow eyebrow--plain">Catálogo</p>
+          <h2 class="section-title" id="catalog-title">Ofertas que no tienen ningún sentido</h2>
+        </div>
+        <div class="catalog__tools">
+          <p class="catalog__count" id="results-count" aria-live="polite"></p>
+          <label class="select">
+            <span class="sr-only">Ordenar productos</span>
+            <select id="sort-select">
+              <option value="featured">Destacados</option>
+              <option value="discount">Mayor descuento</option>
+              <option value="price-asc">Precio: de menos a aún menos</option>
+              <option value="rating">Mejor valorados</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="chips" id="category-chips" role="group" aria-label="Filtrar por categoría"></div>
+
+      <div class="grid" id="product-grid"></div>
+
+      <div class="empty" id="empty-state" hidden>
+        <p class="empty__title">Aquí no hay nada (todavía)</p>
+        <p class="empty__text" id="empty-text">Prueba con otra búsqueda. O con otra tienda. Bueno, no, quédate.</p>
+        <button class="btn btn--ghost" type="button" id="empty-reset">Quitar filtros</button>
+      </div>
+    </section>
+
+    <!-- Portfolio promo -->
+    <section class="promo container reveal" id="portfolio-promo" aria-labelledby="promo-title">
+      <div class="promo__panel">
+        <div class="promo__tape" aria-hidden="true">
+          <div class="promo__tape-track">
+            <span>ÚLTIMAS PLAZAS</span><span>SOLO HOY</span><span>NO ES UNA ESTAFA (CREEMOS)</span><span>OFERTA IRREPETIBLE</span><span>ÚLTIMAS PLAZAS</span><span>SOLO HOY</span><span>NO ES UNA ESTAFA (CREEMOS)</span><span>OFERTA IRREPETIBLE</span>
+            <span>ÚLTIMAS PLAZAS</span><span>SOLO HOY</span><span>NO ES UNA ESTAFA (CREEMOS)</span><span>OFERTA IRREPETIBLE</span><span>ÚLTIMAS PLAZAS</span><span>SOLO HOY</span><span>NO ES UNA ESTAFA (CREEMOS)</span><span>OFERTA IRREPETIBLE</span>
+          </div>
+        </div>
+
+        <div class="promo__grid">
+          <div class="promo__copy">
+            <p class="promo__kicker">Servicio estrella · solo para ti (y para todo el mundo)</p>
+            <h2 class="promo__title" id="promo-title">Te hacemos tu <span>portfolio</span>.</h2>
+            <p class="promo__lead">Un equipo de <em>expertos internacionales</em> (mi primo y su portátil) te monta un portfolio de animación que te contratan sí o sí. Antes costaba 200 €. Hoy, medio euro. No preguntes cómo.</p>
+            <ul class="promo__list">
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Entrega en 24 horas (hábiles, de algún planeta)</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Demo reel incluida aunque no tengas ni un plano</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Te contratan en un estudio top o te devolvemos los 0,50 €</li>
+              <li><svg aria-hidden="true"><use href="#i-check"/></svg>Revisiones ilimitadas hasta que nos bloquees</li>
+            </ul>
+            <div class="promo__seals" aria-hidden="true">
+              <span class="seal">100% LEGIT</span>
+              <span class="seal seal--alt">GARANTÍA TOTAL*</span>
+              <span class="seal">CERO LETRA PEQUEÑA**</span>
+            </div>
+          </div>
+
+          <div class="promo__offer">
+            <div class="burst" aria-hidden="true"><span>-99,75%</span></div>
+            <p class="promo__offer-label">Precio de locos</p>
+            <p class="promo__price">
+              <s class="promo__old"><span class="sr-only">Antes </span>200 €</s>
+              <strong class="promo__new"><span class="sr-only">Ahora </span>0,50 €</strong>
+            </p>
+            <p class="promo__timer">La oferta desaparece en <span class="promo__clock" role="timer" data-countdown>14:59</span></p>
+            <div class="meter" aria-hidden="true"><span class="meter__fill" style="--fill:94%"></span></div>
+            <p class="promo__slots"><strong>Quedan 3 plazas</strong> · <span data-viewers="212">212</span> personas viendo esto</p>
+            <button class="btn btn--scam btn--lg btn--block" type="button" id="portfolio-cta">
+              ¡LO QUIERO POR 0,50 €!
+            </button>
+            <p class="promo__fine">Pago en 1 clic, ni tarjeta hace falta. *Garantía sujeta a que nos acordemos. **La letra pequeña es esta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews container" id="opiniones" aria-labelledby="reviews-title">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow eyebrow--plain">Opiniones reales (de gente inventada)</p>
+          <h2 class="section-title" id="reviews-title">Nuestros clientes están flipando</h2>
+        </div>
+        <div class="score" aria-label="Valoración media 4,9 de 5">
+          <strong class="score__num">4,9</strong>
+          <div>
+            <span class="stars" style="--rating:4.9" aria-hidden="true"></span>
+            <span class="score__meta">12.847 opiniones que nos hemos contado</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="reviews__grid">
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Me descargué ZBrush por 0 € y ahora esculpo con los ojos cerrados. Bueno, no me descargué nada, pero la experiencia fue inolvidable.»</p>
+          <p class="review__who"><span class="avatar" style="--h:340" aria-hidden="true">MR</span><span><strong>Maricarmen R.</strong><small>Rigger · Compra verificada por nosotros</small></span></p>
+        </li>
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Compré el portfolio por 50 céntimos. Al día siguiente me llamaron de tres estudios. Eran para venderme fibra, pero me llamaron.»</p>
+          <p class="review__who"><span class="avatar" style="--h:45" aria-hidden="true">IÑ</span><span><strong>Iñaki Ñ.</strong><small>Animador 2D · Cliente desde hace 4 minutos</small></span></p>
+        </li>
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Todos los DLC por menos de lo que cuesta un café. Mi cartera llora de alegría. Mi productividad, no tanto.»</p>
+          <p class="review__who"><span class="avatar" style="--h:160" aria-hidden="true">LP</span><span><strong>Loli P.</strong><small>Concept artist · 100% persona real</small></span></p>
+        </li>
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Los patines llegaron antes de pedirlos. No sé cómo lo hacen. Tampoco sé dónde están los patines.»</p>
+          <p class="review__who"><span class="avatar" style="--h:210" aria-hidden="true">TG</span><span><strong>Toño G.</strong><small>Layout artist · Patinador de pasillo</small></span></p>
+        </li>
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Le di a comprar y me cambió la vida. Concretamente los siguientes tres minutos y medio.»</p>
+          <p class="review__who"><span class="avatar" style="--h:275" aria-hidden="true">BV</span><span><strong>Begoña V.</strong><small>Directora de arte · Opinión nada sospechosa</small></span></p>
+        </li>
+        <li class="review reveal">
+          <span class="stars" style="--rating:5" aria-hidden="true"></span><span class="sr-only">5 de 5 estrellas</span>
+          <p class="review__text">«Pensé que era una estafa. Luego vi el sello de "100% legit" y se me pasó. Diez de diez.»</p>
+          <p class="review__who"><span class="avatar" style="--h:95" aria-hidden="true">CS</span><span><strong>Chema S.</strong><small>Estudiante de animación · Muy fiable</small></span></p>
+        </li>
+      </ul>
+
+      <ul class="seals reveal" aria-label="Sellos de confianza">
+        <li class="trust-seal"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong>100% legit</strong><small>Palabrita</small></span></li>
+        <li class="trust-seal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>Verificado por nosotros mismos</strong><small>Auditoría interna, muy interna</small></span></li>
+        <li class="trust-seal"><svg aria-hidden="true"><use href="#i-shield"/></svg><span><strong>Sello de confianza</strong><small>Autoconcedido en 2026</small></span></li>
+        <li class="trust-seal"><svg aria-hidden="true"><use href="#i-check"/></svg><span><strong>0 quejas</strong><small>Que hayamos leído</small></span></li>
+      </ul>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter container reveal" aria-labelledby="newsletter-title">
+      <div class="newsletter__box">
+        <div>
+          <h2 class="newsletter__title" id="newsletter-title">Un 10% extra sobre el -99%</h2>
+          <p class="newsletter__text">Apúntate y te avisamos de las ofertas antes que a nadie. No guardamos tu correo: ni siquiera sabríamos dónde.</p>
+        </div>
+        <form class="newsletter__form" id="newsletter-form" novalidate>
+          <label class="sr-only" for="newsletter-email">Tu correo electrónico</label>
+          <input id="newsletter-email" type="email" placeholder="tu@correo.es" autocomplete="off" inputmode="email">
+          <button class="btn btn--primary" type="submit">Quiero mi cupón</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="logo logo--footer"><span class="logo__mark" aria-hidden="true"></span><span class="logo__word">KEYFRAME <em>OUTLET</em></span></p>
+        <p class="footer__about">La tienda independiente con los precios más sospechosos del sector. No somos tienda oficial de nadie, ni falta que hace.</p>
+        <ul class="pay" aria-label="Métodos de pago aceptados (de mentira)">
+          <li class="pay__badge">1&nbsp;CLIC</li>
+          <li class="pay__badge pay__badge--b">BIZUMITO</li>
+          <li class="pay__badge pay__badge--c">TRUEQUE</li>
+          <li class="pay__badge pay__badge--d">FIADO</li>
+          <li class="pay__badge pay__badge--e">SSL&nbsp;(CREEMOS)</li>
+        </ul>
+      </div>
+
+      <nav class="footer__col" aria-label="Tienda">
+        <h3>Tienda</h3>
+        <ul id="footer-cats"></ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Ayuda">
+        <h3>Ayuda</h3>
+        <ul>
+          <li><button type="button" class="footer__link" data-rick="devoluciones">Devoluciones</button></li>
+          <li><button type="button" class="footer__link" data-rick="soporte">Atención al cliente</button></li>
+          <li><button type="button" class="footer__link" data-rick="seguimiento">Seguir mi pedido</button></li>
+          <li><button type="button" class="footer__link" data-rick="reclamaciones">Hoja de reclamaciones</button></li>
+        </ul>
+      </nav>
+
+      <nav class="footer__col" aria-label="Empresa">
+        <h3>Empresa</h3>
+        <ul>
+          <li><a class="footer__link" href="#opiniones">Opiniones</a></li>
+          <li><a class="footer__link" href="#portfolio-promo">Te hacemos tu portfolio</a></li>
+          <li><button type="button" class="footer__link" data-wheel>Gira y gana</button></li>
+          <li><button type="button" class="footer__link" data-rick="empleo">Trabaja con nosotros</button></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© 2026 Keyframe Outlet · Los nombres de productos pertenecen a sus respectivos dueños y aparecen solo como parte de la broma.</p>
+      <p class="footer__disclaimer">Tienda de broma. No se vende nada, no se descarga nada y no se guarda ningún dato.</p>
+    </div>
+  </footer>
+
+  <!-- Floating wheel button -->
+  <button class="wheel-fab" id="wheel-fab" type="button" data-wheel aria-label="Gira y gana: abre la ruleta de premios">
+    <span class="wheel-fab__disc" aria-hidden="true"></span>
+    <span class="wheel-fab__text">Gira y gana</span>
+  </button>
+
+  <!-- Live activity toasts (decorative) -->
+  <div class="toasts" id="toast-stack" aria-hidden="true"></div>
+
+  <!-- Screen-reader status -->
+  <p class="sr-only" id="sr-status" role="status" aria-live="polite"></p>
+
+  <!-- Quick view -->
+  <dialog class="modal" id="quickview" aria-labelledby="quickview-title">
+    <button class="icon-btn modal__close" type="button" data-close aria-label="Cerrar vista rápida"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="quick" id="quickview-content"></div>
+  </dialog>
+
+  <!-- Cart drawer -->
+  <dialog class="drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="cart-title">Tu carrito</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Cerrar carrito"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="drawer__body" id="cart-items"></div>
+    <div class="drawer__foot">
+      <dl class="totals">
+        <div><dt>Precio normal</dt><dd><s id="cart-old-total">0 €</s></dd></div>
+        <div class="totals__save"><dt>Te ahorras</dt><dd id="cart-savings">0 €</dd></div>
+        <div class="totals__total"><dt>Total</dt><dd id="cart-total">0 €</dd></div>
+      </dl>
+      <button class="btn btn--primary btn--lg btn--block" type="button" id="cart-checkout">Finalizar compra</button>
+      <p class="drawer__note">Pago en 1 clic. Ni tarjeta hace falta.</p>
+    </div>
+  </dialog>
+
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/covers.js"></script>
+  <script defer src="js/prank.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
