@@ -50,6 +50,11 @@
   const icon = (id) => '<svg aria-hidden="true"><use href="#' + id + '"/></svg>';
 
   function coverHTML(p) {
+    // Optional own image per product: see js/custom-covers.js
+    const custom = window.CUSTOM_COVERS && window.CUSTOM_COVERS[p.id];
+    if (typeof custom === 'string' && /^img\/[\w.\-]+\.(jpe?g|png|webp|avif)$/i.test(custom)) {
+      return '<span class="cover"><img src="' + custom + '" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></span>';
+    }
     let svg = '';
     try {
       svg = window.Covers?.svg?.(p) || '';
