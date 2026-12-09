@@ -407,7 +407,7 @@
 
   add('ipad-pro-apple-pencil', 'iPad Pro + Apple Pencil', 'hardware',
     'El lápiz va cargado al 3%',
-    'El combo oficial de dibujar en el sofá y llamarlo trabajar. Se cayó de un camión, pero con cuidado.',
+    'El combo definitivo de dibujar en el sofá y llamarlo trabajar. Se cayó de un camión, pero con cuidado.',
     [1578, 2.5, 'OFERTA LOCA', 4.9, 19320, 2], 'tablet', ['#e5e5e5', '#1d1d1f', '#ff9f0a']);
 
   add('tableta-grafica-generica', 'Tableta gráfica genérica', 'hardware',

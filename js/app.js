@@ -41,6 +41,13 @@
     if (now <= 0) return 100;
     return Math.min(99, Math.max(1, Math.round((1 - now / old) * 100)));
   }
+  // Computed "-N%" only when the catalog badge is not already a percentage.
+  const offBadge = (p) => {
+    const d = discount(p);
+    return d && !(p.badge && /%/.test(String(p.badge))) ? d : 0;
+  };
+  // Joke items that used to be free: show "Gratis" as the old price.
+  const oldPriceText = (p) => (num(p.oldPrice) <= 0 ? 'Gratis' : price(p.oldPrice));
   const ctaMode = (p) => (p && p.cta === 'buy' ? 'buy' : 'download');
   const ctaLabel = (p) => (ctaMode(p) === 'buy' ? 'Comprar' : 'Descargar');
   const stockText = (p) => {
@@ -70,11 +77,50 @@
   }
 
   /* ---------- Prank bridge ---------- */
+  const PRANK_LAYERS = '.pk-overlay, .pk-rr, .ko-rr-fallback';
+  const prankOpen = () => !!document.querySelector(PRANK_LAYERS);
   function fallbackRickroll() {
-    // Only used if js/prank.js failed to load: open the official embed in a new tab.
-    window.open(RICK_URL, '_blank', 'noopener');
+    // Only used if js/prank.js failed to load: minimal fullscreen overlay with the official embed.
+    if (!document.body || $('.ko-rr-fallback')) return;
+    const prev = document.activeElement;
+    const box = document.createElement('div');
+    box.className = 'ko-rr-fallback';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Has sido rickrolleado');
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#000';
+    const bar = document.createElement('div');
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:10px 16px;background:#14161d;color:#f2f3f7;font-weight:700';
+    const msg = document.createElement('span');
+    msg.textContent = 'Has sido rickrolleado. Nada era real.';
+    const back = document.createElement('button');
+    back.type = 'button';
+    back.className = 'btn btn--ghost';
+    back.textContent = 'Volver a la tienda';
+    const frame = document.createElement('iframe');
+    frame.src = RICK_URL;
+    frame.title = 'Vídeo del rickroll';
+    frame.setAttribute('allow', 'autoplay; encrypted-media; fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.style.cssText = 'flex:1;min-height:0;width:100%;border:0';
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); shut(); } };
+    function shut() {
+      document.removeEventListener('keydown', onKey, true);
+      frame.src = 'about:blank';
+      box.remove();
+      if (prev && document.contains(prev) && typeof prev.focus === 'function') prev.focus({ preventScroll: true });
+    }
+    back.addEventListener('click', shut);
+    document.addEventListener('keydown', onKey, true);
+    bar.append(msg, back);
+    box.append(bar, frame);
+    document.body.appendChild(box);
+    back.focus({ preventScroll: true });
   }
   function closeDialogs() {
+    // Handing over to a prank layer: the dialog "close" handler must not pull focus back.
+    lastTrigger = null;
     $$('dialog[open]').forEach((d) => {
       if (d.id === 'quickview' || d.id === 'cart-drawer') d.close();
     });
@@ -168,7 +214,7 @@
   }
 
   function cardHTML(p, i) {
-    const d = discount(p);
+    const off = offBadge(p);
     const rating = Math.min(5, Math.max(0, num(p.rating) || 5));
     const c1 = safeColor(Array.isArray(p.colors) ? p.colors[0] : '', '#ff3d6e');
     const free = num(p.price) <= 0;
@@ -177,7 +223,7 @@
         '<button type="button" class="card__media" data-action="view" aria-label="Ver detalles de ' + esc(p.name) + '">' +
           coverHTML(p) +
           (p.badge ? '<span class="badge badge--hot">' + esc(p.badge) + '</span>' : '') +
-          (d ? '<span class="badge badge--off">-' + d + '%</span>' : '') +
+          (off ? '<span class="badge badge--off">-' + off + '%</span>' : '') +
           '<span class="card__peek" aria-hidden="true">Vista rápida</span>' +
         '</button>' +
         '<div class="card__body">' +
@@ -189,7 +235,7 @@
             '<span class="rating__num" aria-hidden="true">' + fmtRating.format(rating) + '</span>' +
             '<span>(' + fmtNum.format(Math.round(num(p.reviews))) + ')</span></p>' +
           '<p class="price">' +
-            '<s class="price__old"><span class="sr-only">Antes </span>' + price(p.oldPrice) + '</s>' +
+            '<s class="price__old"><span class="sr-only">Antes </span>' + oldPriceText(p) + '</s>' +
             '<strong class="price__new' + (free ? ' is-free' : '') + '"><span class="sr-only">Ahora </span>' + price(p.price) + '</strong>' +
           '</p>' +
           '<p class="stock"><span class="stock__dot" aria-hidden="true"></span>' + stockText(p) + '</p>' +
@@ -264,7 +310,7 @@
       return;
     }
     if (label) label.textContent = ctaLabel(p) + ' ' + p.name + ' por ' + price(p.price);
-    const d = discount(p);
+    const d = offBadge(p);
     box.innerHTML =
       '<article class="deal" data-id="' + esc(p.id) + '">' +
         '<span class="deal__tag">Oferta del siglo</span>' +
@@ -275,7 +321,7 @@
           (p.subtitle ? '<p class="deal__sub">' + esc(p.subtitle) + '</p>' : '') +
           '<p class="deal__price">' +
             '<strong class="deal__new"><span class="sr-only">Ahora </span>' + price(p.price) + '</strong>' +
-            '<s class="deal__old"><span class="sr-only">Antes </span>' + price(p.oldPrice) + '</s>' +
+            '<s class="deal__old"><span class="sr-only">Antes </span>' + oldPriceText(p) + '</s>' +
           '</p>' +
         '</div>' +
         '<div class="deal__meta">' +
@@ -317,6 +363,7 @@
   let lastTrigger = null;
   function openDialog(dialog, trigger) {
     if (!dialog || dialog.open) return;
+    if (prankOpen()) return; // never open a top-layer dialog over a prank layer
     lastTrigger = trigger || document.activeElement;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
@@ -329,7 +376,7 @@
     });
     dialog.addEventListener('close', () => {
       if (!$('dialog[open]')) document.documentElement.classList.remove('has-dialog');
-      if (lastTrigger && document.contains(lastTrigger) && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
+      if (!prankOpen() && lastTrigger && document.contains(lastTrigger) && typeof lastTrigger.focus === 'function') lastTrigger.focus({ preventScroll: true });
       lastTrigger = null;
     });
   }
@@ -338,7 +385,7 @@
     const dialog = $('#quickview');
     const box = $('#quickview-content');
     if (!dialog || !box || !p) return;
-    const d = discount(p);
+    const d = offBadge(p);
     const rating = Math.min(5, Math.max(0, num(p.rating) || 5));
     const stock = Math.max(1, Math.round(num(p.stock)) || 1);
     const c1 = safeColor(Array.isArray(p.colors) ? p.colors[0] : '', '#ff3d6e');
@@ -347,8 +394,10 @@
     box.dataset.id = String(p.id);
     box.innerHTML =
       '<div class="quick__media" style="--c1:' + c1 + '">' +
-        coverHTML(p) +
-        (p.badge ? '<span class="badge badge--hot" style="top:28px;left:28px">' + esc(p.badge) + '</span>' : '') +
+        '<div class="quick__cover">' +
+          coverHTML(p) +
+          (p.badge ? '<span class="badge badge--hot">' + esc(p.badge) + '</span>' : '') +
+        '</div>' +
       '</div>' +
       '<div class="quick__info">' +
         '<p class="card__cat">' + esc(catName.get(p.category) || 'Oferta') + '</p>' +
@@ -361,7 +410,7 @@
         (p.description ? '<p class="quick__desc">' + esc(p.description) + '</p>' : '') +
         '<p class="quick__price">' +
           '<strong class="quick__new' + (free ? ' is-free' : '') + '"><span class="sr-only">Ahora </span>' + price(p.price) + '</strong>' +
-          '<s class="quick__old"><span class="sr-only">Antes </span>' + price(p.oldPrice) + '</s>' +
+          '<s class="quick__old"><span class="sr-only">Antes </span>' + oldPriceText(p) + '</s>' +
           (d ? '<span class="pill">-' + d + '%</span>' : '') +
         '</p>' +
         '<div class="urgency">' +
@@ -395,6 +444,46 @@
     cart.forEach((q) => { n += q; });
     return n;
   }
+  function cartTotals() {
+    let total = 0;
+    let oldTotal = 0;
+    cart.forEach((qty, id) => {
+      const p = byId.get(id);
+      if (!p) return;
+      total += num(p.price) * qty;
+      // Items that "went up" from free never reduce the saving.
+      oldTotal += Math.max(num(p.oldPrice), num(p.price)) * qty;
+    });
+    return { total: Math.round(total * 100) / 100, oldTotal: Math.round(oldTotal * 100) / 100 };
+  }
+  function cartProduct() {
+    // Synthetic product for the checkout prank, built from the in-memory cart.
+    const n = cartCount();
+    const t = cartTotals();
+    const items = [];
+    cart.forEach((qty, id) => { const p = byId.get(id); if (p) items.push({ p: p, qty: qty }); });
+    if (!n || !items.length) return null;
+    if (items.length === 1) {
+      const it = items[0];
+      return Object.assign({}, it.p, {
+        subtitle: it.qty > 1 ? it.qty + ' unidades' : it.p.subtitle,
+        price: t.total,
+        oldPrice: t.oldTotal,
+        cta: 'buy'
+      });
+    }
+    const names = items.slice(0, 2).map((it) => it.p.name).join(', ');
+    return {
+      id: 'carrito',
+      name: 'Tu carrito (' + n + ' artículos)',
+      subtitle: names + (items.length > 2 ? ' y ' + (items.length - 2) + ' más' : ''),
+      price: t.total,
+      oldPrice: t.oldTotal,
+      motif: 'generic',
+      colors: ['#ff3d6e', '#ffd23f', '#14161d'],
+      cta: 'buy'
+    };
+  }
   function addToCart(p) {
     if (!p) return;
     const id = String(p.id);
@@ -419,8 +508,9 @@
 
     const box = $('#cart-items');
     if (!box) return;
-    let total = 0;
-    let oldTotal = 0;
+    const totals = cartTotals();
+    const total = totals.total;
+    const oldTotal = totals.oldTotal;
     if (!n) {
       box.innerHTML = '<div class="cart-empty"><strong>Tu carrito está vacío</strong>Con estos precios, vaciarlo debería ser delito.</div>';
     } else {
@@ -428,14 +518,12 @@
       cart.forEach((qty, id) => {
         const p = byId.get(id);
         if (!p) return;
-        total += num(p.price) * qty;
-        oldTotal += num(p.oldPrice) * qty;
         html +=
           '<li class="cart-item" data-id="' + esc(id) + '">' +
             coverHTML(p) +
             '<div>' +
               '<p class="cart-item__name">' + esc(p.name) + '</p>' +
-              '<p class="cart-item__price"><b>' + price(p.price) + '</b> · <s>' + price(p.oldPrice) + '</s></p>' +
+              '<p class="cart-item__price"><b>' + price(p.price) + '</b> · <s>' + oldPriceText(p) + '</s></p>' +
               '<div class="qty">' +
                 '<button type="button" data-qty="-1" aria-label="Quitar una unidad de ' + esc(p.name) + '">−</button>' +
                 '<span aria-label="Cantidad">' + qty + '</span>' +
@@ -588,16 +676,33 @@
 
     // Search
     const search = $('#search-input');
+    let searchTimer = 0;
+    const catalogInView = () => {
+      const r = $('#catalogo')?.getBoundingClientRect();
+      return !r || (r.top < window.innerHeight - 200 && r.bottom > 200);
+    };
+    const applySearch = () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = 0;
+      if (!search || state.query === search.value) return;
+      state.query = search.value;
+      renderGrid();
+    };
     $('#search-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
+      applySearch();
       scrollToCatalog();
     });
     search?.addEventListener('input', () => {
-      state.query = search.value;
-      renderGrid();
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        applySearch();
+        // Focus stays in the input; the results scroll into view under the sticky header.
+        if (search.value.trim() && !catalogInView()) scrollToCatalog();
+      }, 200);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === '/' && search && !/^(input|textarea|select)$/i.test(document.activeElement?.tagName || '') && !$('dialog[open]')) {
+      if (e.key === '/' && search && !/^(input|textarea|select)$/i.test(document.activeElement?.tagName || '') && !$('dialog[open]') && !prankOpen()) {
         e.preventDefault();
         search.focus();
       }
@@ -611,6 +716,7 @@
 
     // Empty-state reset
     $('#empty-reset')?.addEventListener('click', () => {
+      window.clearTimeout(searchTimer);
       state.query = '';
       if (search) search.value = '';
       setCategory('all', false);
@@ -639,7 +745,11 @@
         $('#cart-checkout')?.focus();
       }
     });
-    $('#cart-checkout')?.addEventListener('click', () => startPrank(null, 'buy'));
+    $('#cart-checkout')?.addEventListener('click', () => {
+      const p = cartProduct();
+      if (!p) { announce('Tu carrito está vacío. Añade algún chollo primero.'); return; }
+      startPrank(p, 'buy');
+    });
 
     // Newsletter: nothing is read, sent or stored.
     $('#newsletter-form')?.addEventListener('submit', (e) => {

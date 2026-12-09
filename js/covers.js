@@ -818,7 +818,7 @@
 
     // pie de imprenta
     out += '<line x1="20" y1="371" x2="280" y2="371" stroke="#fff" stroke-opacity="0.18" stroke-width="1"/>' +
-      diamond(23.5, 383.5, 3.5, 'fill="' + c[2] + '"') +
+      '<circle cx="23.5" cy="383.5" r="3" fill="' + c[2] + '"/>' +
       '<text x="32" y="386" font-family="\'Inter\',system-ui,sans-serif" font-size="7" font-weight="600" letter-spacing="2.4" fill="#fff" fill-opacity="0.7">KEYFRAME OUTLET</text>' +
       '<text x="280" y="386" text-anchor="end" font-family="\'Inter\',system-ui,sans-serif" font-size="7" font-weight="600" letter-spacing="1.5" fill="#fff" fill-opacity="0.45">N.º ' + serial + '</text>';
 

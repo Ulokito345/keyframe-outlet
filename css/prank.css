@@ -1,8 +1,8 @@
 /* Keyframe Outlet — prank.css
    Estilos de las capas de la broma (prefijo pk-). Solo USA los tokens de base.css. */
 
-.pk-lock,
-.pk-lock body {
+/* Solo la raíz: bloquear también <body> rompe la cabecera sticky. */
+.pk-lock {
   overflow: hidden !important;
 }
 
@@ -173,7 +173,7 @@
 }
 
 .pk-btn--primary {
-  color: #fff;
+  color: #16090d; /* tinta oscura sobre el acento: contraste AA */
   background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
   border-color: transparent;
   box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 40%, transparent);
@@ -685,7 +685,8 @@
   gap: 12px 20px;
   padding: 12px 16px;
   padding-top: max(12px, env(safe-area-inset-top));
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--bg)));
+  /* acento oscurecido: el texto blanco pasa AA en toda la barra */
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 72%, var(--bg)), color-mix(in srgb, var(--accent) 45%, var(--bg)));
   box-shadow: 0 6px 30px rgba(0, 0, 0, .6);
   z-index: 1;
 }
@@ -767,14 +768,15 @@
   transform: translate(-50%, -50%);
 }
 
-/* 16:9 "cover" en pantallas apaisadas; en vertical se muestra el vídeo entero. */
-@supports (width: 1cqw) {
-  @media (orientation: landscape) {
-    .pk-rr__frame {
-      width: max(100cqw, 177.78cqh);
-      height: max(100cqh, 56.25cqw);
-    }
-  }
+/* El iframe ocupa siempre el 100 % del escenario: el reproductor hace su propio
+   letterbox y sus controles (pausa, volumen) quedan a la vista. */
+
+/* Apaisado bajito (móvil en horizontal): barra compacta, más alto para el vídeo. */
+@media (max-height: 480px) {
+  .pk-rr__sub { display: none; }
+  .pk-rr__bar { padding-block: 8px; padding-top: max(8px, env(safe-area-inset-top)); gap: 8px 16px; }
+  .pk-rr__title { font-size: 20px; }
+  .pk-rr__actions .pk-btn { min-height: 40px; padding: 6px 14px; }
 }
 
 .pk-rr__hint {

@@ -13,7 +13,6 @@
 
   var cur = null;        // capa activa: { el, dismissable, timers, onClose }
   var restoreEl = null;  // elemento al que devolver el foco al cerrar
-  var prevPadding = '';
   var uid = 0;
 
   /* ---------- utilidades ---------- */
@@ -76,16 +75,12 @@
   /* ---------- gestor de capas (una sola a la vez) ---------- */
 
   function lockScroll() {
-    var root = document.documentElement;
-    var gap = window.innerWidth - root.clientWidth;
-    prevPadding = document.body.style.paddingRight;
-    if (gap > 0) document.body.style.paddingRight = gap + 'px';
-    root.classList.add('pk-lock');
+    // base.css reserva el hueco de la barra (scrollbar-gutter: stable): no hay salto lateral.
+    document.documentElement.classList.add('pk-lock');
   }
 
   function unlockScroll() {
     document.documentElement.classList.remove('pk-lock');
-    document.body.style.paddingRight = prevPadding;
   }
 
   function teardown() {
@@ -153,7 +148,8 @@
     if (e.key === 'Escape' || e.key === 'Esc') {
       e.preventDefault();
       e.stopPropagation();
-      if (cur.dismissable) close();
+      // Escape siempre cierra (dismissable solo bloquea el clic en el fondo).
+      close();
       return;
     }
     if (e.key !== 'Tab') return;
@@ -258,7 +254,7 @@
       h('div', { class: 'pk-dl__row' }, [status, pct]),
       bar,
       h('div', { class: 'pk-dl__meta' }, [size, speed]),
-      h('p', { class: 'pk-fine', text: 'No cierres esta ventana. Tampoco es que puedas.' })
+      h('p', { class: 'pk-fine', text: 'No cierres esta ventana. (Con Esc puedes, pero te pierdes lo mejor.)' })
     ]));
 
     mount(m.overlay, { dismissable: false });
@@ -398,7 +394,7 @@
         h('div', { class: 'pk-spinner', 'aria-hidden': 'true' }),
         statusLine,
         h('div', { class: 'pk-processing__track', 'aria-hidden': 'true' }, [h('div', { class: 'pk-processing__fill' })]),
-        h('p', { class: 'pk-fine', text: 'No recargues la página. Bueno, haz lo que quieras.' })
+        h('p', { class: 'pk-fine', text: 'No recargues la página. Bueno, haz lo que quieras (Esc cancela).' })
       ]);
       m.modal.removeChild(body);
       m.modal.appendChild(processing);
